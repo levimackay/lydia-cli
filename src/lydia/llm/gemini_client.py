@@ -7,7 +7,7 @@ the key itself lives (OS keychain, never plain JSON) and llm/factory.py
 for where this gets constructed.
 
 Wire format was verified empirically against the real API before writing
-this (same discipline CLAUDE.md documents for Ollama's tool-calling
+this (same discipline docs/ARCHITECTURE.md documents for Ollama's tool-calling
 gotchas), not assumed from docs: functionDeclarations wrapping for tools,
 lowercase JSON Schema type names work as-is, SSE streaming via
 `alt=sse` returns one full JSON object per `data:` line (not

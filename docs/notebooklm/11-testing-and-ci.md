@@ -67,7 +67,7 @@ they're tested as the two independent products they actually are.
 
 ## Rule one: unit tests never touch the network
 
-A recurring rule stated directly in `CLAUDE.md` is that Lydia's regular
+A recurring rule stated directly in `docs/ARCHITECTURE.md` is that Lydia's regular
 test suite should never require Ollama to actually be running, and should
 never make a real network request. This matters for two practical reasons:
 tests that depend on a real running AI model would be painfully slow (an
@@ -205,7 +205,7 @@ inspecting the outgoing request), and that it correctly interprets
 whatever comes back (checked afterward, on the parsed result), both
 without any real Ollama daemon existing anywhere.
 
-**The round-trip test.** `CLAUDE.md` calls out one specific test as
+**The round-trip test.** `docs/ARCHITECTURE.md` calls out one specific test as
 important enough to name directly:
 `test_serialize_chat_chunk_round_trips_through_parse_chat_line`. This one
 tests something subtler than a single request/response. Recall from
@@ -266,14 +266,14 @@ file with the right contents.
 ## What's deliberately not tested this way, and why
 
 Not everything in Lydia goes through this automated, fake-everything
-approach. `ROADMAP.md` and `CLAUDE.md` are explicit that `lydia ask`,
+approach. `ROADMAP.md` and `docs/ARCHITECTURE.md` are explicit that `lydia ask`,
 `lydia models`, and the live interactive chat REPL are **not** covered by
 the automated test suite the way `analyze`/`config`/`init`/`restore` are.
 Those get verified by hand, against a real running Ollama daemon, instead.
 
 The reasoning is plain: some behavior can only be genuinely proven by
 actually running the real model and watching what it actually does. A
-concrete example straight from `CLAUDE.md`: whether a specific downloaded
+concrete example straight from `docs/ARCHITECTURE.md`: whether a specific downloaded
 model (say, `qwen2.5-coder:7b`) actually supports Ollama's structured tool
 calling, or whether it just writes what *looks* like a tool call as plain
 text inside its answer (which Lydia's parsing code would never recognize
@@ -283,7 +283,7 @@ can prove one way or the other. A `FakeClient` test can only ever prove
 correctly." It cannot prove that a given real model actually *does*
 behave that way. That has to be checked directly, for example with a real
 `curl` request straight to Ollama's own `/api/chat` endpoint and reading
-the real response, exactly as `CLAUDE.md`'s "Ollama integration gotchas"
+the real response, exactly as `docs/ARCHITECTURE.md`'s "Ollama integration gotchas"
 section walks through. Similarly, the chat REPL's live, interactive,
 streaming feel, including known quirks like `Confirm.ask` fighting with
 `prompt_toolkit` over a non-terminal input, is the kind of thing that has

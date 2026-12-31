@@ -246,7 +246,7 @@ lydia-cli/
 
 Everything above `llm/` type-hints against `ModelClient`, never a
 concrete client. `llm/factory.py::build_client` is the one place that
-picks Ollama/Remote/Gemini based on config. See [`CLAUDE.md`](CLAUDE.md)
+picks Ollama/Remote/Gemini based on config. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 for the full layering rules and integration gotchas.
 
 ## Development, Roadmap, Contributing
@@ -274,9 +274,6 @@ the call to keep it local-only with no API keys, and the review of every change
 that lands. Outside contributors have sent patches and I read, tested and merged
 them, and everything that goes in has to pass the suites above on Python 3.11
 through 3.13. That is the work I would defend in a room.
-
-The same disclosure applies to
-[canvas-risk](https://github.com/levimackay/canvas-risk).
 
 ## License
 

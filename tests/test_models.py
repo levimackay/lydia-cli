@@ -19,7 +19,7 @@ def test_prefers_coder_models() -> None:
 
 def test_excludes_known_non_tool_calling_models() -> None:
     # qwen2.5-coder writes tool calls as plain JSON text instead of Ollama's
-    # structured tool_calls field (see CLAUDE.md); deepseek-coder and phi3.5
+    # structured tool_calls field (see docs/ARCHITECTURE.md); deepseek-coder and phi3.5
     # have no tool-calling chat template at all, so Ollama rejects the
     # request outright ("model 'X' does not support tools") — both failure
     # modes mean auto-select must skip them, even though qwen2.5-coder would

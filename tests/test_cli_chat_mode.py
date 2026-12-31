@@ -2,7 +2,7 @@
 
 Only `_apply_mode` and `_handle_slash`'s /mode branch are meaningfully
 testable without a real terminal — the Shift-Tab keybinding and live
-prompt rendering aren't (see CLAUDE.md's documented pty/tty testing
+prompt rendering aren't (see docs/ARCHITECTURE.md's documented pty/tty testing
 limitation for this REPL).
 """
 

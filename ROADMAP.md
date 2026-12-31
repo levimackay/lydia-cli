@@ -67,7 +67,7 @@ context. Each one names the files to touch and what "done" looks like.
   auth setup) or a webhook. The model runs in a stripped-down mode: deterministic,
   fast, only the tasks you defined. **Local model setup note:** if `server_url`
   is unset (local Mac Ollama), verify tool-calling support empirically per
-  `CLAUDE.md` before trusting a newly pulled model; not every model that looks
+  `docs/ARCHITECTURE.md` before trusting a newly pulled model; not every model that looks
   like it supports tools actually wires them into Ollama's structured field.
   **Mac sleep note:** Prevent Mac sleep during scheduled runs to avoid heartbeat
   delays; a periodic wake signal (e.g. `pmset`) or caffeinate wrapper can ensure
@@ -77,7 +77,7 @@ context. Each one names the files to touch and what "done" looks like.
   `init`, `config show/set`, `restore list/apply`, and `--version` via
   `CliRunner`. `ask`/`models`/the chat REPL are deliberately not covered
   this way since they need a live Ollama daemon; see "Testing against the
-  real Ollama daemon" in `CLAUDE.md` for how those get verified instead.
+  real Ollama daemon" in `docs/ARCHITECTURE.md` for how those get verified instead.
 - **Cross-platform audit.** Checked (not run): grepped the source for
   hardcoded macOS paths, unix-only path joins, and `os.name`/`sys.platform`
   branches. None found beyond `cli/scheduler.py`; everything else routes
@@ -361,7 +361,7 @@ plain text in `message.content` instead, which `run_agent_turn` never
 parses, so it silently never uses *any* tool. Confirmed via a direct
 `/api/chat` call with a trivial tool before trusting it as a default.
 Verify tool-calling support empirically (a simple curl test, not vibes)
-before recommending a new default model; see `CLAUDE.md` for the check.
+before recommending a new default model; see `docs/ARCHITECTURE.md` for the check.
 
 M3 was done before M2 on purpose: it was the part that turns Lydia into an
 *agent* rather than a chatbot, and every repo tested against so far fits

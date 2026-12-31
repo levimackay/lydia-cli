@@ -27,7 +27,7 @@ MODEL_PRIORITY: tuple[str, ...] = (
 # one of two failure modes: qwen2.5-coder's chat template declares tool
 # support but the model just writes the call as plain JSON text in
 # message.content instead of populating the structured message.tool_calls
-# field (see CLAUDE.md) — silent, tools just never fire. deepseek-coder and
+# field (see docs/ARCHITECTURE.md) — silent, tools just never fire. deepseek-coder and
 # phi3.5's Ollama templates don't declare tool support at all, so Ollama
 # rejects any request that includes `tools` outright with "model 'X' does
 # not support tools" — loud, but still means auto-select must skip them.

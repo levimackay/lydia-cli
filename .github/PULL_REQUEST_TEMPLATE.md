@@ -14,4 +14,4 @@
 - [ ] `pytest` passes locally (`.venv/bin/pytest`, and `cd server && ../.venv/bin/pytest` if you touched `server/`)
 - [ ] Added/updated a test for any behavior change
 - [ ] No `Co-Authored-By: Claude` or similar AI attribution trailer in the commit(s)
-- [ ] Checked [`ROADMAP.md`](../ROADMAP.md) / [`CLAUDE.md`](../CLAUDE.md) if this touches an area they document
+- [ ] Checked [`ROADMAP.md`](../ROADMAP.md) / [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) if this touches an area they document
