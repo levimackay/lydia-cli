@@ -34,6 +34,21 @@ def test_named_location_geocodes_then_fetches():
     assert "Mountain Home" in out and "87" in out and "Mostly clear" in out and "95" in out
 
 
+@pytest.mark.parametrize(("code", "condition"), [
+    (56, "Light freezing drizzle"), (57, "Dense freezing drizzle"),
+    (66, "Light freezing rain"), (67, "Heavy freezing rain"),
+    (77, "Snow grains"), (85, "Light snow showers"), (86, "Heavy snow showers"),
+    (97, "Heavy thunderstorm"), (999, "Unknown conditions"),
+])
+def test_weather_code_in_briefing(code, condition):
+    forecast = {**FORECAST, "current": {**FORECAST["current"], "weather_code": code}}
+    transport = _transport({
+        "ipapi": {"latitude": 43.1, "longitude": -115.7, "city": "Boise"},
+        "api.open-meteo": forecast,
+    })
+    assert f"Weather in Boise: {condition}," in get_weather(transport=transport)
+
+
 def test_no_location_uses_ip_geolocation():
     transport = _transport({
         "ipapi": {"latitude": 43.1, "longitude": -115.7, "city": "Boise"},
