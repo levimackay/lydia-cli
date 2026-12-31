@@ -58,7 +58,7 @@ packages into the same environment. `server/` literally cannot run
 without `lydia` already being installed alongside it, while `lydia` runs
 perfectly fine on its own with no `server/` present at all. This
 one-way dependency (server needs lydia; lydia never needs server) is
-also why `CLAUDE.md`'s architecture notes describe `server/` as
+also why `docs/ARCHITECTURE.md`'s architecture notes describe `server/` as
 something that "depends on lydia as a library" and stress that it "never
 touches tools/, agent/, or cli/". The server borrows exactly one thing
 from the CLI package (its Ollama-talking code) and nothing else.
@@ -114,7 +114,7 @@ underscore; more on that naming pattern below). Its subfolders are:
   the addresses a `lydia` client sends requests to.
 - **`auth/`** checks that whoever is sending a request to the server
   is actually allowed to (this is what the `LYDIA_SERVER_TOKEN` mentioned
-  in the README and `CLAUDE.md` is for).
+  in the README and `docs/ARCHITECTURE.md` is for).
 - **`config/`** holds the server's own settings, kept separate from the
   CLI's settings since it's a different program.
 - **`database/`** covers the server's own storage needs.
@@ -370,7 +370,7 @@ in this project.
 code change to the project, an outside contributor, which `CONTRIBUTING.md`
 itself notes has already happened a few times (a Linux scheduler fix, a
 config bug fix, a CI fix). It lays out the two-package project layout
-in brief, points to `CLAUDE.md` for the deeper architectural reasoning,
+in brief, points to `docs/ARCHITECTURE.md` for the deeper architectural reasoning,
 gives the exact commands to set up a development environment (installing
 both packages in "editable" mode, meaning changes to the code take
 effect immediately without reinstalling), explains how to run the test
@@ -380,7 +380,7 @@ not just *what*. It also explicitly says, twice over in slightly
 different ways across the project's own files, that AI-attribution
 trailers (like `Co-Authored-By: Claude`) should never be added to
 commits here, by convention. That preference shows up again, phrased
-even more strongly, in `CLAUDE.md` itself.
+even more strongly, in `docs/ARCHITECTURE.md` itself.
 
 ## Back to the big picture
 

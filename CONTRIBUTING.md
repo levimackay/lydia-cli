@@ -24,7 +24,7 @@ This is a two-package monorepo: `src/lydia` (the CLI, always needed) and
 run on a separate machine). The full architecture (layering, the
 `ModelClient` seam that makes local-only and client/server usage the same
 codepath, tool safety policy, config layering) is documented in
-[`CLAUDE.md`](CLAUDE.md). Read the relevant section there before touching
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Read the relevant section there before touching
 `agent/`, `tools/`, `llm/`, or `server/`. It explains *why* the code is
 shaped the way it is, not just what's in each file.
 
@@ -70,7 +70,7 @@ PR.
 
 If your change needs verifying against a *real* Ollama daemon (a new tool,
 a change to the agent loop, anything in the client/server wire format),
-`CLAUDE.md`'s "Testing against the real Ollama daemon" section has the
+`docs/ARCHITECTURE.md`'s "Testing against the real Ollama daemon" section has the
 exact commands and a couple of real gotchas (piped stdin breaks the
 confirmation prompt; not every model that looks like it supports tool
 calling actually does). Read it before assuming something's broken.
@@ -100,10 +100,10 @@ happened. If it's platform-specific (this project's had real Linux/macOS
 differences before; see the scheduler backend split), say which OS and
 Python version. If it's related to a specific Ollama model's behavior,
 name the model, since tool-calling support varies enough between models that
-it matters (see the gotcha in `CLAUDE.md`).
+it matters (see the gotcha in `docs/ARCHITECTURE.md`).
 
 ## Anything else
 
-If something in this file or `CLAUDE.md` is wrong, out of date, or missing
+If something in this file or `docs/ARCHITECTURE.md` is wrong, out of date, or missing
 something you needed and had to figure out yourself, that's worth a PR
 too. Docs drift is a real bug, not a lesser one.

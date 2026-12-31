@@ -11,7 +11,7 @@ runs the `lydia` CLI. This server is purely an inference proxy. See the
 root [`README.md`](../README.md#beyond-your-own-machine)
 for why, and the migration plan this was built from for the full reasoning
 (`git log` around when `server/` was added, or ask a Claude Code session
-pointed at this repo, since `CLAUDE.md` has the summary).
+pointed at this repo, since `docs/ARCHITECTURE.md` has the summary).
 
 ## Install
 

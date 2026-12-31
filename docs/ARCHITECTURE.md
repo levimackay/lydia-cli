@@ -1,15 +1,13 @@
-# CLAUDE.md
+# Architecture and development guide
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+How Lydia is put together, how to run and test it, and why the code is shaped the way it is.
 
 ## What this is
 
 Lydia is a local AI coding agent CLI, a personal, API-key-free alternative to
 Claude Code / Cursor, built on top of a local [Ollama](https://ollama.com)
 daemon, with an optional FastAPI server (`server/`) so Ollama can run on a
-more powerful remote machine instead. It is a portfolio project for Levi
-(CS student), so code quality, tests, and a clean architecture matter more
-than shipping speed.
+more powerful remote machine instead.
 
 This is a **two-package monorepo**: `src/lydia` (the CLI, always needed)
 and `server/lydia_server` (optional, a separate installable package that
@@ -122,7 +120,7 @@ hermetic storage without filesystem side effects.
 `voice/` is the always-listening voice assistant. `run_loop` orchestrates the
 lifecycle (wake detection, transcription, model inference, speech synthesis) and
 is invoked from `cli/main.py::listen_run`. It uses `faster_whisper` for
-speech-to-text and `piper` for synthesis, both running locally. Tests never
+speech-to-text and macOS's built-in `say` for synthesis, both running locally. Tests never
 open the microphone or load models (test audio frames and mocked model clients
 instead); the CLI tests verify wiring only. The launchd plist generation for
 always-on listening lives in `cli/scheduler.py`, mirroring the automations and
@@ -219,7 +217,7 @@ warning rather than erroring, so old config files don't break on upgrade.
 
 ## Current state and what's next
 
-See `README.md` for the user-facing feature list and `ROADMAP.md` for the
+See [`README.md`](../README.md) for the user-facing feature list and `ROADMAP.md` for the
 detailed next-steps plan. Short version: Milestones 1 (CLI + streaming
 chat), 2 (semantic retrieval), 3 (agent loop + tool calling + git), 6
 (persistent project memory), the client/server split (`server/`, remote
@@ -232,14 +230,7 @@ a server-side non-Ollama provider, a task queue, AMD GPU verification on
 the actual target hardware) plus M7 (plugins, no design started) and
 properly multi-provider semantic search (today it refuses outright on
 any provider but ollama, rather than risk mixing incompatible embedding
-vectors; see the Gemini roadmap entry). Check `ROADMAP.md` before
+vectors; see the Gemini roadmap entry). Check [`ROADMAP.md`](../ROADMAP.md) before
 picking up new work. It has file-level pointers and the reasoning
 behind past ordering decisions
 (e.g. why M3 shipped before M2).
-
-## Standing preferences for this repo
-
-- **Never add a `Co-Authored-By: Claude` (or any Claude/Anthropic)
-  attribution trailer to commit messages here.** The user wants to be the
-  sole contributor shown on GitHub. This was explicitly requested and
-  enforced once already by rewriting pushed history to strip it.

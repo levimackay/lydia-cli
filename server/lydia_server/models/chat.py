@@ -1,7 +1,7 @@
 """Pydantic request/response schemas for the /v1/* API.
 
 Deliberately shaped like Ollama's own /api/chat and /api/embed bodies (see
-CLAUDE.md in the repo root for why) so `lydia.llm.client`'s existing
+docs/ARCHITECTURE.md for why) so `lydia.llm.client`'s existing
 payload-building and chunk-parsing logic works against this API almost
 unmodified.
 """

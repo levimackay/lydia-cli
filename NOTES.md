@@ -16,21 +16,9 @@ of those.
   incompatibility creeps in (deprecations, stdlib changes) it won't be
   caught until it ships. Worth either adding 3.14 to the matrix or
   deliberately deciding not to and noting why.
-- `CLAUDE.md`'s "Commands" section still says the CLI suite is "270 tests",
-  which is stale; the actual count is 367 (verified by running `pytest`).
-  Didn't fix it since CLAUDE.md maintenance is explicitly a separate concern
-  from README/NOTES work, but it's a quick one-line fix whenever someone's
-  next in there.
-- Both `CLAUDE.md` (architecture section, under `voice/`) and `ROADMAP.md`
-  (Voice mode entry) say voice synthesis uses **`piper`**. It doesn't:
-  `src/lydia/voice/tts.py` shells out to macOS's built-in `say` command
-  (confirmed by reading the file; there's no `piper` import or subprocess
-  call anywhere in `voice/`). `README.md` already has this right ("macOS
-  `say` for the voice"); it's just `CLAUDE.md` and `ROADMAP.md` that are
-  wrong, presumably left over from an earlier plan that changed during
-  implementation. Same scope note as above: didn't touch CLAUDE.md; flagging
-  ROADMAP.md too since it's not README/NOTES either, but worth a follow-up
-  edit given how confidently it's stated in both places.
+- `ROADMAP.md` (Voice mode entry) says voice synthesis uses **`piper`**. It
+  doesn't: `src/lydia/voice/tts.py` shells out to macOS's built-in `say`
+  command. `README.md` and `docs/ARCHITECTURE.md` have this right.
 - `lydia automations remove <name>` (`cli/main.py::automations_remove`)
   existed in code but was missing from the README's command table, so it was
   added in this pass. `lydia automations tick` was correctly left out; its own
@@ -66,8 +54,8 @@ of those.
   Right now there's a silent gap between "works on my machine" and "works
   in CI."
 - The `piper` vs `say` inconsistency above is a good candidate for a
-  five-minute cleanup pass across `CLAUDE.md` + `ROADMAP.md` next time
-  either file is opened for something else: cheap to fix, currently
+  five-minute cleanup pass of `ROADMAP.md` next time
+  it is opened for something else: cheap to fix, currently
   actively misleading about a real implementation detail (`say` is
   macOS-only and blocking-per-call; `piper` would have been cross-platform
   and a background process, so this isn't a cosmetic difference).
